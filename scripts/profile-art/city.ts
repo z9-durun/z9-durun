@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { generateCity } from "../../.tools/gitcity/src/city/cityGenerator.ts";
 import { fetchActivity } from "../../.tools/gitcity/src/github/activity.ts";
-import { GitHubClient } from "../../.tools/gitcity/src/github/client.ts";
+import { GitHubApiError, GitHubClient } from "../../.tools/gitcity/src/github/client.ts";
 import { renderPixels } from "../../.tools/gitcity/src/render/canvasRenderer.ts";
 import { encodeGif } from "./gif.ts";
 
@@ -11,7 +11,13 @@ const OPTIONS = { width: 480, height: 270, frames: 24, fps: 12, days: 365, scale
 // 포크한 레포까지 넣으면 도시 대부분이 폐허가 된다. 직접 만든 레포만 건물로 세운다.
 class OwnRepositoriesClient extends GitHubClient {
   override async get<T>(path: string): Promise<T> {
-    const result = await super.get<T>(path);
+    const result = await super.get<T>(path).catch((error: unknown) => {
+      // 커밋이 하나도 없는 레포는 커밋 목록 대신 409를 준다
+      const isEmptyRepository =
+        error instanceof GitHubApiError && error.status === 409 && path.includes("/commits?");
+      if (isEmptyRepository) return [] as T;
+      throw error;
+    });
     if (!/^\/users\/[^/]+\/repos\?/.test(path)) return result;
     return (result as { fork: boolean }[]).filter(({ fork }) => !fork) as T;
   }
