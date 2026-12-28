@@ -1,0 +1,48 @@
+name: Profile posts
+
+on:
+  schedule:
+    - cron: "10 * * * *" # 한 시간마다
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile-posts.yml
+      - scripts/profile-posts/**
+
+permissions:
+  contents: write
+
+concurrency: profile-posts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: z9-durun/z9-durun.github.io
+          sparse-checkout: _posts
+          path: .tools/blog
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.24.0
+
+      - name: Update README
+        run: node --experimental-strip-types scripts/profile-posts/update.ts .tools/blog/_posts README.md
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git commit --quiet --message "docs: update profile posts" README.md
+            git push --quiet
+          # 60일 동안 커밋이 없으면 깃허브가 예약 실행을 끈다
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 50 * 86400 )) ]; then
+            git commit --quiet --allow-empty --message "chore: keep scheduled workflows alive"
+            git push --quiet
+          fi

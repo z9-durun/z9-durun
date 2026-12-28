@@ -1,0 +1,62 @@
+name: Profile art
+
+on:
+  schedule:
+    - cron: "20 0 * * *" # 매일 09:20 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile-art.yml
+      - scripts/profile-art/**
+
+permissions:
+  contents: write
+
+concurrency: profile-art
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # 남이 만든 코드는 읽어 본 커밋에 고정한다. 올릴 때는 코드를 다시 읽고 바꾼다.
+      - uses: actions/checkout@v4
+        with:
+          repository: soerenpriess/GitCity
+          ref: f75f9706de6f7aac0302453ead48ab8988b1f21b
+          path: .tools/gitcity
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: abozanona/pacman-contribution-graph
+          ref: bc7765a57df09cd9ad4fafa082319d91fbc6bd68
+          path: .tools/arcade
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.24.0
+
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          GAME: pacman
+        run: |
+          node --experimental-transform-types --import ./scripts/profile-art/register.mjs scripts/profile-art/city.ts dist/city.gif
+          node --experimental-transform-types scripts/profile-art/game.ts dist
+
+      # 그림은 output 브랜치에 커밋 하나로만 둔다. main 기록이 그림으로 불어나지 않는다.
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init --quiet --initial-branch=output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "chore: redraw profile art"
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
