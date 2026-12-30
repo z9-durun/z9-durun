@@ -14,6 +14,7 @@
 ### 만든 것
 
 <!-- PROJECTS:START -->
+- **[디자이너 열받게 하기](https://angry-designer.runsonmycom.workers.dev/)**: [완벽한 시안을 망가뜨려서 디자이너를 퇴근시키는 게임을 만들었다](https://z9-durun.github.io/posts/angry-designer/)
 - **[취향(醉香)](https://www.youtube.com/channel/UCqBeVmuoGfBS9cWt_O1PQIA)**: [AI로 노래 88곡을 뽑아서 20곡짜리 플레이리스트를 만들었다](https://z9-durun.github.io/posts/chwihyang-playlist/)
 - **[이 사이에 이 선물 맞아?](https://gift-match.runsonmycom.workers.dev/)**: [선물을 골라 주다가 가끔은 말리는 사이트를 만들었다](https://z9-durun.github.io/posts/gift-match/)
 - **[붕어빵 한 봉지](https://bungeoppang-bag.runsonmycom.workers.dev/)**: [붕어빵 속에 한마디를 숨겨서 보내는 사이트를 만들었다](https://z9-durun.github.io/posts/bungeoppang-bag/)
