@@ -7,7 +7,7 @@ export interface Post {
   firstLink: { name: string; url: string } | null;
 }
 
-const BLOG = "https://z9-durun.github.io";
+const BLOG = "https://durun.dev";
 
 const field = (frontMatter: string, key: string): string | undefined =>
   frontMatter
