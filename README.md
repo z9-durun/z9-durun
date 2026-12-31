@@ -14,6 +14,7 @@
 ### 만든 것
 
 <!-- PROJECTS:START -->
+- **[점심 뽑기](https://lunch-gacha.runsonmycom.workers.dev/)**: [퇴짜는 두 번까지, 그다음은 제육이어도 먹습니다](https://z9-durun.github.io/posts/lunch-gacha/)
 - **[디자이너 열받게 하기](https://angry-designer.runsonmycom.workers.dev/)**: [완벽한 시안을 망가뜨려서 디자이너를 퇴근시키는 게임을 만들었다](https://z9-durun.github.io/posts/angry-designer/)
 - **[취향(醉香)](https://www.youtube.com/channel/UCqBeVmuoGfBS9cWt_O1PQIA)**: [AI로 노래 88곡을 뽑아서 20곡짜리 플레이리스트를 만들었다](https://z9-durun.github.io/posts/chwihyang-playlist/)
 - **[이 사이에 이 선물 맞아?](https://gift-match.runsonmycom.workers.dev/)**: [선물을 골라 주다가 가끔은 말리는 사이트를 만들었다](https://z9-durun.github.io/posts/gift-match/)
