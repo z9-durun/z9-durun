@@ -14,12 +14,12 @@
 ### 만든 것
 
 <!-- PROJECTS:START -->
-- **[점심 뽑기](https://lunch-gacha.runsonmycom.workers.dev/)**: [퇴짜는 두 번까지, 그다음은 제육이어도 먹습니다](https://durun.dev/posts/lunch-gacha/)
-- **[디자이너 열받게 하기](https://angry-designer.runsonmycom.workers.dev/)**: [완벽한 시안을 망가뜨려서 디자이너를 퇴근시키는 게임을 만들었다](https://durun.dev/posts/angry-designer/)
-- **[취향(醉香)](https://www.youtube.com/channel/UCqBeVmuoGfBS9cWt_O1PQIA)**: [AI로 노래 88곡을 뽑아서 20곡짜리 플레이리스트를 만들었다](https://durun.dev/posts/chwihyang-playlist/)
-- **[이 사이에 이 선물 맞아?](https://gift-match.runsonmycom.workers.dev/)**: [선물을 골라 주다가 가끔은 말리는 사이트를 만들었다](https://durun.dev/posts/gift-match/)
-- **[붕어빵 한 봉지](https://bungeoppang-bag.runsonmycom.workers.dev/)**: [붕어빵 속에 한마디를 숨겨서 보내는 사이트를 만들었다](https://durun.dev/posts/bungeoppang-bag/)
-- **[취중 번역기](https://drunk-translator.runsonmycom.workers.dev/)**: [멀쩡한 카톡을 새벽 2시 말투로 바꾸는 사이트를 만들었다](https://durun.dev/posts/drunk-translator/)
+- **[점심 뽑기](https://lunch-gacha.runsonmycom.workers.dev/)**: [퇴짜는 두 번까지, 팀이 투표로 고르는 점심 메뉴 사이트](https://durun.dev/posts/lunch-gacha/)
+- **[디자이너 열받게 하기](https://angry-designer.runsonmycom.workers.dev/)**: [혈압 220이면 퇴근하는 웹 게임](https://durun.dev/posts/angry-designer/)
+- **[취향(醉香)](https://www.youtube.com/channel/UCqBeVmuoGfBS9cWt_O1PQIA)**: [Suno로 88곡 뽑고 68곡 떨어뜨린 제작기](https://durun.dev/posts/chwihyang-playlist/)
+- **[이 사이에 이 선물 맞아?](https://gift-match.runsonmycom.workers.dev/)**: [커피 쿠폰에 4만 원은 반송하는 선물 추천 사이트](https://durun.dev/posts/gift-match/)
+- **[붕어빵 한 봉지](https://bungeoppang-bag.runsonmycom.workers.dev/)**: [한마디 숨겨 링크로 보내는 사이트, 꼬리는 못 참았습니다](https://durun.dev/posts/bungeoppang-bag/)
+- **[취중 번역기](https://drunk-translator.runsonmycom.workers.dev/)**: [멀쩡한 카톡을 새벽 2시 말투로 바꾸는 AI](https://durun.dev/posts/drunk-translator/)
 <!-- PROJECTS:END -->
 
 ### 개발하면서 쓴 글
