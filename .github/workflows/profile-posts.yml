@@ -24,7 +24,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: z9-durun/z9-durun.github.io
-          sparse-checkout: _posts
+          sparse-checkout: |
+            _posts
+            _data
           path: .tools/blog
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -32,7 +34,7 @@ jobs:
           node-version: 22.24.0
 
       - name: Update README
-        run: node --experimental-strip-types scripts/profile-posts/update.ts .tools/blog/_posts README.md
+        run: node --experimental-strip-types scripts/profile-posts/update.ts .tools/blog README.md
 
       - name: Commit
         run: |

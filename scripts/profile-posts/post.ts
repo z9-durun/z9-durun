@@ -1,4 +1,5 @@
 export interface Post {
+  slug: string;
   title: string;
   url: string;
   publishedAt: Date;
@@ -41,6 +42,7 @@ export function parsePost(fileName: string, source: string): Post | null {
 
   const link = body.match(/(?<!!)\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/);
   return {
+    slug,
     title,
     url: `${BLOG}/posts/${slug}/`,
     publishedAt,

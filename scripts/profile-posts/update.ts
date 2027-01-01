@@ -1,13 +1,17 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { parseAppLinks } from "./apps.ts";
 import { parsePost, type Post } from "./post.ts";
 
 const PROJECT_CATEGORY = "Side Project";
 const MAX_PROJECTS = 6;
 const MAX_POSTS = 3;
 
-const [, , postsDirectory, readmePath = "README.md"] = process.argv;
-if (!postsDirectory) throw new Error("글 폴더 경로가 필요하다.");
+const [, , blogDirectory, readmePath = "README.md"] = process.argv;
+if (!blogDirectory) throw new Error("블로그 폴더 경로가 필요하다.");
+
+const postsDirectory = join(blogDirectory, "_posts");
+const appLinks = parseAppLinks(await readFile(join(blogDirectory, "_data/apps.yml"), "utf8"));
 
 const escape = (text: string): string => text.replace(/[[\]\\]/g, "\\$&");
 const link = (text: string, url: string): string => `[${escape(text)}](${url})`;
@@ -20,9 +24,10 @@ function withoutName(title: string, name: string): string {
   return rest.length > 0 && head!.startsWith(baseName) ? rest.join(": ") : title;
 }
 
-const projectLine = ({ title, url, firstLink }: Post): string =>
+// 토스 미니앱처럼 따로 적어 둔 주소가 있으면 글의 첫 링크 대신 그리로 보낸다.
+const projectLine = ({ slug, title, url, firstLink }: Post): string =>
   firstLink
-    ? `- **${link(firstLink.name, firstLink.url)}**: ${link(withoutName(title, firstLink.name), url)}`
+    ? `- **${link(firstLink.name, appLinks.get(slug) ?? firstLink.url)}**: ${link(withoutName(title, firstLink.name), url)}`
     : `- ${link(title, url)}`;
 const postLine = ({ title, url }: Post): string => `- ${link(title, url)}`;
 
