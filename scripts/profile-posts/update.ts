@@ -12,9 +12,17 @@ if (!postsDirectory) throw new Error("글 폴더 경로가 필요하다.");
 const escape = (text: string): string => text.replace(/[[\]\\]/g, "\\$&");
 const link = (text: string, url: string): string => `[${escape(text)}](${url})`;
 
+// "붕어빵 한 봉지: 한마디 숨겨…"처럼 제목이 이름으로 시작하면 이름이 두 번 나오지 않게 뗀다.
+// 이름의 괄호는 빼고 비교한다. 취향(醉香)의 글은 "취향 플레이리스트: …"다.
+function withoutName(title: string, name: string): string {
+  const [head, ...rest] = title.split(": ");
+  const baseName = name.replace(/\s*\(.*\)$/, "");
+  return rest.length > 0 && head!.startsWith(baseName) ? rest.join(": ") : title;
+}
+
 const projectLine = ({ title, url, firstLink }: Post): string =>
   firstLink
-    ? `- **${link(firstLink.name, firstLink.url)}**: ${link(title, url)}`
+    ? `- **${link(firstLink.name, firstLink.url)}**: ${link(withoutName(title, firstLink.name), url)}`
     : `- ${link(title, url)}`;
 const postLine = ({ title, url }: Post): string => `- ${link(title, url)}`;
 
